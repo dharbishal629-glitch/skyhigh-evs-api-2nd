@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ctrlpnl-api
+    runtime: node
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    startCommand: node dist/index.mjs
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: WORKER_API_KEY
+        sync: false
+      - key: ADMIN_KEY
+        sync: false
+      - key: TOTP_SECRET
+        sync: false
